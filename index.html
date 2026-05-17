@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Выездной специалист | Заявки офлайн</title>
+    <meta name="theme-color" content="#1a1a1a">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="style.css">
+    <link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="header-content">
+                <h1>Выездной специалист</h1>
+                <div class="status-container">
+                    <div id="onlineStatus" class="status offline">
+                        <span class="status-dot"></span>
+                        <span>Офлайн</span>
+                    </div>
+                    <button id="syncBtn" class="sync-btn" disabled>
+                        Синхронизация
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="filters">
+            <select id="statusFilter">
+                <option value="all">Все статусы</option>
+                <option value="new">Новые</option>
+                <option value="in_progress">В работе</option>
+                <option value="completed">Завершённые</option>
+            </select>
+            <select id="priorityFilter">
+                <option value="all">Все приоритеты</option>
+                <option value="low">Низкий</option>
+                <option value="medium">Средний</option>
+                <option value="high">Высокий</option>
+            </select>
+            <button id="showCreateBtn" class="btn-create">Новая заявка</button>
+        </div>
+
+        <main class="tickets-container">
+            <div id="ticketsList" class="tickets-list">
+                <div class="loading">Загрузка...</div>
+            </div>
+        </main>
+
+        <div id="createModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Новая заявка</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <form id="createForm">
+                    <input type="text" id="ticketTitle" placeholder="Название заявки" required>
+                    <textarea id="ticketDesc" placeholder="Описание проблемы" rows="4" required></textarea>
+                    <select id="ticketPriority" required>
+                        <option value="low">Низкий приоритет</option>
+                        <option value="medium" selected>Средний приоритет</option>
+                        <option value="high">Высокий приоритет</option>
+                    </select>
+                    <button type="submit" class="btn-submit">Создать заявку</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="viewModal" class="modal">
+            <div class="modal-content modal-large">
+                <div class="modal-header">
+                    <h2 id="viewTitle"></h2>
+                    <button class="close-view-btn">&times;</button>
+                </div>
+                <div id="viewContent" class="view-content"></div>
+                <div class="modal-actions">
+                    <select id="editStatus" class="edit-status">
+                        <option value="new">Новая</option>
+                        <option value="in_progress">В работе</option>
+                        <option value="completed">Завершена</option>
+                    </select>
+                    <button id="updateTicketBtn" class="btn-update">Обновить статус</button>
+                    <button id="deleteTicketBtn" class="btn-delete">Удалить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
